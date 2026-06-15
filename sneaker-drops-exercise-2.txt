@@ -1,0 +1,51 @@
+Exercise 2 - Design the Conversation
+
+Step 1:
+
+Show Every Game: GET Http method, required for requesting data without alterations or adding
+Add a new game: POST Http method, required for created new data
+Replace game 5's details: PUT method, required for updating existing data
+Remove game 5: DELETE method, required for deleting existing data
+
+Step 2:
+
+A game was found and returned: 200 Status Code OK
+A new game was created: 201 STATUS CODE Created
+A game was deleted with nothing to send back: 204 STATUS CODE No Content
+The client asked for a game that doesn't exist: 404 STATUS CODE Not Found
+The client sent a broken request body: 400 STATUS CODE Bad Request
+The server's code crashed:500 STATUS CODE Internal Server Error
+
+Step 3: 
+
+A safe method is one that does not change or remove data like the GET method. Idempotent methods do not repeat the same thing again and again causing changes resulting in the same data being produced like DELETE AND PUT. 
+
+
+SAFE:
+GET
+
+IDEMPOTENT:
+GET, DELETE, PUT
+
+
+POST is neither because when it produces data it can actually produce new data each time it is used. 
+
+Step 4:
+
+Request: GET /api/games/3 HTTP/1.1
+Host: localhost:8080
+Accept: application/json
+
+
+
+Response: HTTP/1.1 200 OK
+Content-Type: application/json
+{
+"id": 3,
+"title": "Celeste",
+"releaseYear": 2018,
+"rating": 9.1
+}
+
+
+The method used was GET, the path was to api/games/3, "id": 3 is a request header, and we know it went well because at the beginning of the response the HTTP status code sent back was "200 OK" saying the GET went through successfully giving the data back.
